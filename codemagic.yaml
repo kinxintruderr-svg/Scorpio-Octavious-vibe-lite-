@@ -8,11 +8,12 @@ workflows:
       java: 21
 
     scripts:
-      - name: Set Android SDK location
-        script: echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
-
       - name: Build Android App Bundle
-        script: ./gradlew bundleNormalUpload
+        script: |
+          cd android
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          chmod +x gradlew
+          ./gradlew bundleNormalUpload
 
     artifacts:
-      - app/build/outputs/bundle/normalUpload/*.aab
+      - android/app/build/outputs/bundle/normalUpload/*.aab
