@@ -8,19 +8,15 @@ workflows:
     environment:
       java: 21
       android_signing:
-  - sov-upload-key.jks
+        - sov-upload-key.jks
 
     scripts:
-      - name: Extract original Android source
-        script: |
-          unzip -o SOV_Lite_Android_Source_PackageName_Fixed.zip -d "$CM_BUILD_DIR"
-
       - name: Build Android App Bundle
         script: |
-          cd "$CM_BUILD_DIR/android"
-          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
           chmod +x gradlew
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
           ./gradlew bundleNormalUpload
 
     artifacts:
-      - android/app/build/outputs/bundle/normalUpload/*.aab
+      - app/build/outputs/bundle/normalUpload/*.aab
+
