@@ -6,17 +6,15 @@ workflows:
 
     environment:
       java: 21
-      android_signing:
-        - sov-upload-key.jks
 
     scripts:
-      - name: Build Android App Bundle
+      - name: Inspect Gradle Tasks
         script: |
           set -e
           cd andriod
-          chmod +x gradlew
-          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
-          ./gradlew bundleNormalUpload
-
-    artifacts:
-      - andriod/app/build/outputs/bundle/normalUpload/*.aab
+          echo "PROJECTS:"
+          ./gradlew projects
+          echo "AVAILABLE BUNDLE TASKS:"
+          ./gradlew tasks --all | grep -i bundle || true
+          echo "BUILD FILES:"
+          find . -maxdepth 3 -name build.gradle -print
