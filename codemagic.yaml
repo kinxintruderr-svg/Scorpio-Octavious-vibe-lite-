@@ -12,6 +12,7 @@ workflows:
         script: |
           set -e
           cd andriod
+          chmod +x gradlew
           echo "PROJECTS:"
           ./gradlew projects
           echo "AVAILABLE BUNDLE TASKS:"
