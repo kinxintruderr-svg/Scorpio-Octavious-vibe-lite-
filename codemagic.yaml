@@ -1,3 +1,15 @@
+ workflows:
+  sov-lite-android:
+    name: SOV Lite Android Build
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+
+    environment:
+      java: 21
+      android_signing:
+        - sov-upload-key.jks
+
+    scripts:
       - name: Check Android Project Location
         script: |
           set -e
