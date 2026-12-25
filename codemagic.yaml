@@ -13,10 +13,12 @@ workflows:
     scripts:
       - name: Build Android App Bundle
         script: |
+          cd android
           chmod +x gradlew
           echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
           ./gradlew bundleNormalUpload
 
     artifacts:
-      - app/build/outputs/bundle/normalUpload/*.aab
+      - android/app/build/outputs/bundle/normalUpload/*.aab
+
 
