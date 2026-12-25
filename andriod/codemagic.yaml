@@ -1,0 +1,22 @@
+
+workflows:
+  sov-lite-android:
+    name: SOV Lite Android Build
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+
+    environment:
+      java: 21
+      android_signing:
+        - sov-upload-key.jks
+
+    scripts:
+      - name: Build Android App Bundle
+        script: |
+          cd android
+          chmod +x gradlew
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          ./gradlew bundleNormalUpload
+
+    artifacts:
+      - android/app/build/outputs/bundle/normalUpload/*.aab
